@@ -1,5 +1,5 @@
 import React from "react";
-
+import { Link } from "react-router-dom";
 const CardMovie = ({ movie }) => {
     return (
         <div style={{
@@ -18,7 +18,10 @@ const CardMovie = ({ movie }) => {
             <h3>{movie.title}</h3>
             <p><strong>Director:</strong> {movie.director}</p>
             <p><strong>Year:</strong> {movie.year}</p>
-            <p><strong>Rating:</strong> {movie.rating}</p>
+            <p><strong>Rating:</strong> {movie.rating}</p> 
+
+        
+             <Link  to={`/movies/${movie.id}`} >Voir les détailles</Link>
         </div>
     );
 };

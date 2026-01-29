@@ -1,7 +1,7 @@
 import React , {useState} from "react";
 import CardMovie from "./CardMovie";
 import { movies } from "../data";
-
+import { Link } from "react-router-dom"
 const Movies = () => {
     const [movieList, setMovieList] = useState(movies);
    
@@ -24,7 +24,7 @@ const Movies = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        // Générer un ID unique pour le nouveau film
+        // Générer un ID unique pour le nouveau film 
         const newMovie = {
             ...movieData,
             id: movieList.length > 0 ? Math.max(...movieList.map(m => m.id)) + 1 : 1
@@ -51,6 +51,7 @@ const Movies = () => {
     return (
         <div style={{ padding: "20px" }}>
             <div style={{ marginBottom: "30px" }}>
+               <Link  to="/"   >Allez a la page Home</Link>
                 <h2>Add a New Movie</h2>
                 <form onSubmit={handleSubmit} style={{ maxWidth: "400px" }}>
                     <div style={{ marginBottom: "10px" }}>
